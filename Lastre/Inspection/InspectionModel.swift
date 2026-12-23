@@ -170,5 +170,5 @@ final class InspectionModel {
     func zoomIn() { scrollView?.zoomIn() }
     func zoomOut() { scrollView?.zoomOut() }
     func actualPixels() { scrollView?.actualPixels() }
-    func fitToWindow() { scrollView?.fitToWindow() }
+    func fitToWindow() { scrollView?.fitAndFollow() }
 }

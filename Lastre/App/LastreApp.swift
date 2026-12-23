@@ -6,6 +6,7 @@ struct LastreApp: App {
         DocumentGroup(newDocument: { PDFFileDocument() }) { configuration in
             DocumentWindow(document: configuration.document, fileURL: configuration.fileURL)
         }
+        .defaultSize(width: 1280, height: 820)
         .commands {
             // A PDF viewer does not create blank documents.
             CommandGroup(replacing: .newItem) {}

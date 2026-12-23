@@ -40,10 +40,7 @@ struct DocumentWindow: View {
         .onAppear {
             model.undoManager = undoManager
             #if DEBUG
-            // Smoke-test hook: LASTRE_AUTOINSPECT=1 opens inspection mode automatically.
-            if ProcessInfo.processInfo.environment["LASTRE_AUTOINSPECT"] == "1" {
-                DispatchQueue.main.asyncAfter(deadline: .now() + 1) { model.toggleInspection() }
-            }
+            DebugAutomation.run(for: model)
             #endif
         }
         .onChange(of: undoManager) { _, manager in model.undoManager = manager }

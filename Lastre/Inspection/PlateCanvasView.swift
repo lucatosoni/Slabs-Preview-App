@@ -159,6 +159,8 @@ final class PlateScrollView: NSScrollView {
     let canvas = PlateCanvasView(frame: .zero)
     var onMagnificationChange: (CGFloat) -> Void = { _ in }
     private var observers: [NSObjectProtocol] = []
+    /// Keeps the page fitted while the viewport resizes, until the user zooms by hand.
+    var autoFit = true
 
     override init(frame: NSRect) {
         super.init(frame: frame)
@@ -174,7 +176,10 @@ final class PlateScrollView: NSScrollView {
         drawsBackground = true
         let center = NotificationCenter.default
         observers.append(center.addObserver(forName: NSScrollView.didEndLiveMagnifyNotification, object: self, queue: .main) { [weak self] _ in
-            MainActor.assumeIsolated { self?.reportMagnification() }
+            MainActor.assumeIsolated {
+                self?.autoFit = false
+                self?.reportMagnification()
+            }
         })
     }
 
@@ -188,7 +193,13 @@ final class PlateScrollView: NSScrollView {
 
     func reportMagnification() { onMagnificationChange(magnification) }
 
+    override func tile() {
+        super.tile()
+        if autoFit { fitToWindow() }
+    }
+
     func setZoom(_ value: CGFloat) {
+        autoFit = false
         let clamped = min(max(value, minMagnification), maxMagnification)
         let center = NSPoint(x: contentView.bounds.midX, y: contentView.bounds.midY)
         setMagnification(clamped, centeredAt: center)
@@ -200,12 +211,19 @@ final class PlateScrollView: NSScrollView {
     /// 100 %: one rendered pixel per screen pixel.
     func actualPixels() { setZoom(1) }
 
+    /// Fits the page and re-enables automatic fitting on resize.
+    func fitAndFollow() {
+        autoFit = true
+        fitToWindow()
+    }
+
     func fitToWindow() {
         let doc = canvas.frame.size
         guard doc.width > 0, doc.height > 0 else { return }
         let available = contentSize
         let fit = min((available.width - 32) / doc.width, (available.height - 32) / doc.height)
-        magnification = min(max(fit, minMagnification), maxMagnification)
+        let target = min(max(fit, minMagnification), maxMagnification)
+        if abs(target - magnification) > 0.0001 { magnification = target }
         canvas.scroll(NSPoint(x: 0, y: doc.height))
         reportMagnification()
     }
@@ -238,7 +256,7 @@ struct PlateCanvas: NSViewRepresentable {
             coordinator.shownIdentity = identity
             coordinator.shownOptions = options
             view.canvas.show(set, options: options, backingScale: view.backingScale)
-            DispatchQueue.main.async { view.fitToWindow() }
+            DispatchQueue.main.async { view.fitAndFollow() }
         } else if coordinator.shownOptions != options {
             coordinator.shownOptions = options
             view.canvas.update(options: options)
