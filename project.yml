@@ -32,7 +32,8 @@ targets:
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: org.lastre.Lastre
-        PRODUCT_NAME: Lastre
+        PRODUCT_NAME: "Slabs Preview"
+        PRODUCT_MODULE_NAME: Lastre
         MARKETING_VERSION: "0.1.0"
         CURRENT_PROJECT_VERSION: "1"
         SWIFT_DEFAULT_ACTOR_ISOLATION: MainActor
@@ -46,8 +47,8 @@ targets:
     info:
       path: Lastre/Info.plist
       properties:
-        CFBundleDisplayName: Lastre
-        CFBundleName: Lastre
+        CFBundleDisplayName: Slabs Preview
+        CFBundleName: Slabs Preview
         CFBundleDevelopmentRegion: it
         LSApplicationCategoryType: public.app-category.graphics-design
         NSHumanReadableCopyright: "© 2026 — AGPL-3.0"

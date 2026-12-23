@@ -1,6 +1,6 @@
-# Lastre
+# Slabs Preview
 
-**Lastre** è un visualizzatore PDF nativo per Mac in stile Anteprima, con in più una modalità di **ispezione di stampa**: un'alternativa libera all'"Anteprima output" di Adobe Acrobat.
+**Slabs Preview** è un visualizzatore PDF nativo per Mac in stile Anteprima, con in più una modalità di **ispezione di stampa**: un'alternativa libera all'"Anteprima output" di Adobe Acrobat.
 
 Il caso d'uso tipico è un PDF di packaging con una fustella su un colore spot. Spegni la lastra della fustella e vedi subito due cose:
 
@@ -43,7 +43,7 @@ Vedi anche se ogni colore spot esce come **lastra separata**, con il suo nome re
   - **Ghostscript**: `brew install ghostscript`. Testato con la versione 10.05.1.
   - **XcodeGen** (`brew install xcodegen`), solo per generare il progetto Xcode.
 
-Per l'app Ghostscript è in `/opt/homebrew/bin/gs` o in `/usr/local/bin/gs`. Puoi indicare un altro percorso in **Lastre › Impostazioni › Ispezione**. Se `gs` manca, l'app lo dice e mostra il comando per installarlo.
+Per l'app Ghostscript è in `/opt/homebrew/bin/gs` o in `/usr/local/bin/gs`. Puoi indicare un altro percorso in **Slabs Preview › Impostazioni › Ispezione**. Se `gs` manca, l'app lo dice e mostra il comando per installarlo.
 
 ## Compilazione
 
@@ -57,7 +57,7 @@ export DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer
 
 xcodebuild -project Lastre.xcodeproj -scheme Lastre -configuration Release \
            -derivedDataPath build/DerivedData build
-open build/DerivedData/Build/Products/Release/Lastre.app
+open "build/DerivedData/Build/Products/Release/Slabs Preview.app"
 ```
 
 In alternativa apri `Lastre.xcodeproj` in Xcode e premi ⌘R.
@@ -113,8 +113,10 @@ I PDF di stampa reali vanno in `TestFiles/reali/`. Questa cartella è esclusa da
 
 ## Architettura
 
+Il nome dell'app è **Slabs Preview**. Il progetto, il target, lo schema e il modulo Swift si chiamano ancora `Lastre`, e il bundle id resta `org.lastre.Lastre`, così impostazioni, firma salvata e cache restano valide.
+
 ```
-Lastre/                         App SwiftUI (macOS)
+Lastre/                         App SwiftUI (macOS), prodotto «Slabs Preview.app»
   App/                          entry point, menu
   Document/                     ReferenceFileDocument per i PDF
   Viewer/                       PDFView, miniature, toolbar, finestra

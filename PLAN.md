@@ -1,4 +1,4 @@
-# Piano — Lastre
+# Piano — Slabs Preview (progetto «Lastre»)
 
 ## Ambiente verificato
 - macOS 27.3, Xcode 27.3 (SDK macOS 27.3), Swift 6.4 — target di deploy macOS 26.0.
