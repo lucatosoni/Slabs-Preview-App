@@ -11,7 +11,7 @@ public enum GhostscriptOutputParser {
         public let cmyk: CMYK
     }
 
-    /// Lines look like: `%%SeparationColor: "PANTONE 185 C" 100% ink = 0 29811 24897 0 CMYK`.
+    /// Lines look like: `%%SeparationColor: "Spot Rosso" 100% ink = 0 29811 24897 0 CMYK`.
     /// Order of first appearance is preserved; duplicates are dropped.
     public static func separationColors(in output: String) -> [SeparationColor] {
         var result: [SeparationColor] = []

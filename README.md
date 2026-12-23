@@ -9,6 +9,8 @@ Il caso d'uso tipico è un PDF di packaging con una fustella su un colore spot. 
 
 Vedi anche se ogni colore spot esce come **lastra separata**, con il suo nome reale, invece di essere convertito in quadricromia.
 
+> **Avvertenza.** Slabs Preview è uno strumento di controllo. Non sostituisce la prova colore certificata, il preflight dello stampatore né l'approvazione dell'impianto da parte di chi stampa. Il software è fornito «così com'è», senza garanzie (vedi la [licenza](LICENSE), sezioni 15 e 16): ogni decisione di stampa resta di chi la prende.
+
 ## Funzioni
 
 ### Visualizzatore
@@ -123,7 +125,7 @@ Nota: `xcodebuild test` può restare bloccato quando il progetto sta in una cart
 |---|---|
 | `fustella_overprint.pdf` | grafica CMYK + fustella sullo spot «Fustella», **in sovrastampa** |
 | `fustella_knockout.pdf` | lo stesso file, con la fustella **in foratura** |
-| `two_spots.pdf` | quadricromia + «PANTONE 185 C» (in foratura) + «Vernice» (in sovrastampa) |
+| `two_spots.pdf` | quadricromia + «Spot Rosso» (in foratura) + «Vernice» (in sovrastampa) |
 | `multipage.pdf` | 7 pagine, per provare lo spread, le miniature e la ricerca |
 
 I PDF di stampa reali vanno in `TestFiles/reali/`. Questa cartella è esclusa da git, perché i file dei clienti di solito non vanno pubblicati.
@@ -212,4 +214,6 @@ LASTRE_BENCH_DIR=<cartella output tiffsep> swift test -c release --package-path 
 
 ## Licenza
 
-[GNU AGPL-3.0](LICENSE), compatibile con Ghostscript, anch'esso distribuito sotto AGPL. Ghostscript non è incluso: viene usato come programma esterno installato dall'utente.
+© 2026 Luca Tosoni.
+
+Distribuito sotto licenza [GNU AGPL-3.0](LICENSE), compatibile con Ghostscript, anch'esso distribuito sotto AGPL. Ghostscript non è incluso: viene usato come programma esterno installato dall'utente.

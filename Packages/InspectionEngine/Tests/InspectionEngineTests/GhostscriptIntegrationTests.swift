@@ -48,10 +48,10 @@ struct GhostscriptIntegrationTests {
         let result = try await inspect("two_spots.pdf")
         let names = result.plates.inks.map(\.name)
         #expect(names.prefix(4) == ["Cyan", "Magenta", "Yellow", "Black"])
-        #expect(Set(names.dropFirst(4)) == ["PANTONE 185 C", "Vernice"])
-        let pantone = try #require(result.plates.plate(named: "PANTONE 185 C")).ink.alternate
-        #expect(abs((pantone?.m ?? 0) - 0.91) < 0.01)
-        #expect(result.overprintAnalysis(for: "PANTONE 185 C")?.verdict == .knockout)
+        #expect(Set(names.dropFirst(4)) == ["Spot Rosso", "Vernice"])
+        let spotRed = try #require(result.plates.plate(named: "Spot Rosso")).ink.alternate
+        #expect(abs((spotRed?.m ?? 0) - 0.91) < 0.01)
+        #expect(result.overprintAnalysis(for: "Spot Rosso")?.verdict == .knockout)
         #expect(result.overprintAnalysis(for: "Vernice")?.verdict == .overprint)
     }
 

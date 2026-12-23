@@ -75,14 +75,14 @@ write_page_setup() {
   cat "$SRC/artwork.ps"
   cat <<'EOF'
 artwork
-/pantoneCS [/Separation (PANTONE 185 C) /DeviceCMYK { dup 0 mul exch dup 0.91 mul exch dup 0.76 mul exch 0 mul }] def
+/spotRedCS [/Separation (Spot Rosso) /DeviceCMYK { dup 0 mul exch dup 0.91 mul exch dup 0.76 mul exch 0 mul }] def
 /varnishCS [/Separation (Vernice) /DeviceCMYK { dup 0.2 mul exch dup 0 mul exch dup 0 mul exch 0 mul }] def
-% PANTONE circle (knockout)
+% Spot Rosso circle (knockout)
 false setoverprint
-pantoneCS setcolorspace 1 setcolor
+spotRedCS setcolorspace 1 setcolor
 newpath 300 220 50 0 360 arc fill
-% PANTONE 50% tint square
-pantoneCS setcolorspace 0.5 setcolor
+% Spot Rosso 50% tint square
+spotRedCS setcolorspace 0.5 setcolor
 60 60 60 60 rectfill
 % Varnish over everything (overprint)
 true setoverprint

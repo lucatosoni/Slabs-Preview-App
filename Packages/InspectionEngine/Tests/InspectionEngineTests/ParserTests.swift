@@ -6,18 +6,18 @@ struct ParserTests {
     @Test func parsesSeparationColorLines() {
         let output = """
         Page 1
-        %%SeparationColor: "PANTONE 185 C" 100% ink = 0 29811 24897 0 CMYK
+        %%SeparationColor: "Spot Rosso" 100% ink = 0 29811 24897 0 CMYK
         %%SeparationColor: "Vernice" 100% ink = 6552 0 0 0 CMYK
         %%SeparationColor: "Vernice" 100% ink = 6552 0 0 0 CMYK
         garbage line
         """
         let colors = GhostscriptOutputParser.separationColors(in: output)
-        #expect(colors.map(\.name) == ["PANTONE 185 C", "Vernice"])
-        let pantone = colors[0].cmyk
-        #expect(pantone.c == 0)
-        #expect(abs(pantone.m - 0.91) < 0.001)
-        #expect(abs(pantone.y - 0.76) < 0.001)
-        #expect(pantone.k == 0)
+        #expect(colors.map(\.name) == ["Spot Rosso", "Vernice"])
+        let spotRed = colors[0].cmyk
+        #expect(spotRed.c == 0)
+        #expect(abs(spotRed.m - 0.91) < 0.001)
+        #expect(abs(spotRed.y - 0.76) < 0.001)
+        #expect(spotRed.k == 0)
         #expect(abs(colors[1].cmyk.c - 0.2) < 0.001)
     }
 
@@ -29,7 +29,7 @@ struct ParserTests {
 
     @Test func decodesSeparationFileNames() {
         #expect(GhostscriptOutputParser.separationName(fromFileName: "page(Cyan).tif", baseName: "page") == "Cyan")
-        #expect(GhostscriptOutputParser.separationName(fromFileName: "page(PANTONE 185 C).tif", baseName: "page") == "PANTONE 185 C")
+        #expect(GhostscriptOutputParser.separationName(fromFileName: "page(Spot Rosso).tif", baseName: "page") == "Spot Rosso")
         #expect(GhostscriptOutputParser.separationName(fromFileName: "page(Spot%2FA%3A1 *?).tif", baseName: "page") == "Spot/A:1 *?")
         #expect(GhostscriptOutputParser.separationName(fromFileName: "page.tif", baseName: "page") == nil)
         #expect(GhostscriptOutputParser.separationName(fromFileName: "gs-output.txt", baseName: "page") == nil)
