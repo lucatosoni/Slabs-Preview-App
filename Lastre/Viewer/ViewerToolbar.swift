@@ -39,11 +39,21 @@ struct ViewerToolbar: ToolbarContent {
             }
             .pickerStyle(.menu)
             .help("Strumenti di annotazione")
+            .disabled(model.isInspecting)
             .onChange(of: model.tool) { _, tool in
                 if tool == .highlight, model.pdfView?.currentSelection != nil {
                     model.highlightCurrentSelection()
                 }
             }
+        }
+
+        ToolbarSpacer(.fixed, placement: .primaryAction)
+
+        ToolbarItem(placement: .primaryAction) {
+            Toggle(isOn: Binding(get: { model.isInspecting }, set: { _ in model.toggleInspection() })) {
+                Label("Ispeziona", systemImage: "square.3.layers.3d")
+            }
+            .help("Ispezione di stampa: lastre, sovrastampa e densitometro (⇧⌘I)")
         }
 
         if !model.searchResults.isEmpty {

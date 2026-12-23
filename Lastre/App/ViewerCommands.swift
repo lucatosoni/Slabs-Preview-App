@@ -42,6 +42,21 @@ struct ViewerCommands: Commands {
                 .keyboardShortcut("8")
         }
 
+        CommandMenu("Ispezione") {
+            Button(viewer?.isInspecting == true ? "Esci dall'ispezione" : "Ispeziona pagina") {
+                viewer?.toggleInspection()
+            }
+            .keyboardShortcut("i", modifiers: [.command, .shift])
+            Button("Rendi di nuovo la pagina") { viewer?.inspectCurrentPage() }
+                .keyboardShortcut("r", modifiers: [.command, .shift])
+                .disabled(viewer?.isInspecting != true)
+            Button("Mostra tutte le lastre") { viewer?.inspection.showAll() }
+                .disabled(viewer?.isInspecting != true)
+            Button("Annulla rendering") { viewer?.inspection.cancel() }
+                .keyboardShortcut(".", modifiers: [.command])
+                .disabled(viewer?.inspection.isWorking != true)
+        }
+
         CommandMenu("Vai") {
             Button("Pagina precedente") { viewer?.previousPage() }
                 .keyboardShortcut(.upArrow, modifiers: [.command, .option])

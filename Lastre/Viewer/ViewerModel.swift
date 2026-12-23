@@ -95,7 +95,23 @@ final class ViewerModel {
     var pendingSignaturePlacement: (page: PDFPage, point: CGPoint)?
 
     // Inspection
+    let inspection = InspectionModel()
     var isInspecting = false
+
+    func toggleInspection() {
+        isInspecting.toggle()
+        if isInspecting {
+            tool = .none
+            inspectCurrentPage()
+        } else {
+            inspection.cancel()
+        }
+    }
+
+    func inspectCurrentPage() {
+        guard isInspecting else { return }
+        inspection.inspect(fileURL: fileURL, pageIndex: currentPageIndex)
+    }
 
     init(document: PDFDocument, fileURL: URL?) {
         self.document = document
@@ -164,16 +180,33 @@ final class ViewerModel {
 
     // MARK: - Zoom
 
-    func zoomIn() { pdfView?.autoScales = false; pdfView?.zoomIn(nil) }
-    func zoomOut() { pdfView?.autoScales = false; pdfView?.zoomOut(nil) }
+    func zoomIn() {
+        if isInspecting { inspection.zoomIn(); return }
+        pdfView?.autoScales = false
+        pdfView?.zoomIn(nil)
+    }
+
+    func zoomOut() {
+        if isInspecting { inspection.zoomOut(); return }
+        pdfView?.autoScales = false
+        pdfView?.zoomOut(nil)
+    }
 
     func actualSize() {
+        if isInspecting { inspection.actualPixels(); return }
         pdfView?.autoScales = false
         pdfView?.scaleFactor = 1
     }
 
-    func fitPage() { fit(width: false) }
-    func fitWidth() { fit(width: true) }
+    func fitPage() {
+        if isInspecting { inspection.fitToWindow(); return }
+        fit(width: false)
+    }
+
+    func fitWidth() {
+        if isInspecting { inspection.fitToWindow(); return }
+        fit(width: true)
+    }
 
     private func fit(width fitWidthOnly: Bool) {
         guard let view = pdfView, let page = view.currentPage else { return }

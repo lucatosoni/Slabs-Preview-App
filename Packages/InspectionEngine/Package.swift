@@ -8,7 +8,13 @@ let package = Package(
         .library(name: "InspectionEngine", targets: ["InspectionEngine"]),
     ],
     targets: [
-        .target(name: "InspectionEngine"),
+        .target(
+            name: "InspectionEngine",
+            swiftSettings: [
+                // Per-pixel loops are ~50× slower unoptimised: optimise the engine in Debug too.
+                .unsafeFlags(["-O"], .when(configuration: .debug)),
+            ]
+        ),
         .testTarget(name: "InspectionEngineTests", dependencies: ["InspectionEngine"]),
     ]
 )

@@ -37,7 +37,15 @@ struct DocumentWindow: View {
             SignaturePadView { model.signatureSaved($0) }
         }
         .focusedSceneValue(\.viewer, model)
-        .onAppear { model.undoManager = undoManager }
+        .onAppear {
+            model.undoManager = undoManager
+            #if DEBUG
+            // Smoke-test hook: LASTRE_AUTOINSPECT=1 opens inspection mode automatically.
+            if ProcessInfo.processInfo.environment["LASTRE_AUTOINSPECT"] == "1" {
+                DispatchQueue.main.asyncAfter(deadline: .now() + 1) { model.toggleInspection() }
+            }
+            #endif
+        }
         .onChange(of: undoManager) { _, manager in model.undoManager = manager }
         .frame(minWidth: 720, minHeight: 480)
     }
@@ -55,20 +63,43 @@ struct DocumentWindow: View {
 
     @ViewBuilder
     private var detail: some View {
-        PDFKitView(model: model, openFiles: open)
-            .ignoresSafeArea(edges: .bottom)
-            .overlay(alignment: .bottom) {
-                PageControls(model: model)
-                    .padding(.bottom, 18)
-            }
-            .overlay(alignment: .top) {
-                if let hint = model.tool.hint {
-                    ToolHint(text: hint) { model.tool = .none }
-                        .padding(.top, 12)
-                        .transition(.move(edge: .top).combined(with: .opacity))
+        ZStack {
+            // The PDF view stays alive while inspecting so its position is kept.
+            PDFKitView(model: model, openFiles: open)
+                .ignoresSafeArea(edges: .bottom)
+                .overlay(alignment: .bottom) {
+                    PageControls(model: model)
+                        .padding(.bottom, 18)
                 }
+                .overlay(alignment: .top) {
+                    if let hint = model.tool.hint {
+                        ToolHint(text: hint) { model.tool = .none }
+                            .padding(.top, 12)
+                            .transition(.move(edge: .top).combined(with: .opacity))
+                    }
+                }
+                .opacity(model.isInspecting ? 0 : 1)
+                .allowsHitTesting(!model.isInspecting)
+
+            if model.isInspecting {
+                InspectionView(inspection: model.inspection, retry: model.inspectCurrentPage)
+                    .background(Color(nsColor: .underPageBackgroundColor))
+                    .transition(.opacity)
             }
-            .animation(.snappy, value: model.tool)
+        }
+        .animation(.snappy, value: model.tool)
+        .animation(.easeInOut(duration: 0.2), value: model.isInspecting)
+        .inspector(isPresented: inspectorBinding) {
+            InspectionPanel(inspection: model.inspection,
+                            pageNumber: model.currentPageIndex + 1,
+                            rerender: model.inspectCurrentPage)
+        }
+        .onChange(of: model.currentPageIndex) { _, _ in model.inspectCurrentPage() }
+    }
+
+    private var inspectorBinding: Binding<Bool> {
+        Binding(get: { model.isInspecting },
+                set: { if !$0 && model.isInspecting { model.toggleInspection() } })
     }
 
     private func open(_ urls: [URL]) {
