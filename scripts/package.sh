@@ -24,8 +24,8 @@ BASE="Slabs-Preview-$VERSION-macOS"
 echo "Architetture: $(lipo -archs "$APP/Contents/MacOS/$APP_NAME")"
 codesign --verify --deep --strict "$APP"
 
-rm -rf "$DIST"
 mkdir -p "$DIST"
+rm -f "$DIST"/*.zip "$DIST"/*.dmg "$DIST/SHA256SUMS.txt"
 
 # ZIP (ditto keeps bundle metadata, symlinks and the code signature intact).
 ditto -c -k --sequesterRsrc --keepParent "$APP" "$DIST/$BASE.zip"
