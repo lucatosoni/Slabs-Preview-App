@@ -31,3 +31,7 @@
 1. Fase 1 — visualizzatore: progetto, documento, miniature, modi di vista, zoom, ricerca, stampa, annotazioni, firma. Build + commit.
 2. Fase 2 — motore + test, poi UI ispezione, densitometro, avviso foratura, TAC, cache, annullamento. Build + test + commit.
 3. README, riepilogo.
+
+## Stato (23/12/2026)
+- Fase 1 e Fase 2 implementate; build Debug/Release ok, 31 test del motore verdi (`swift test`).
+- Verifica visiva della UI non eseguita dallo sviluppo automatico (nessun permesso di registrazione schermo): da controllare a mano.
