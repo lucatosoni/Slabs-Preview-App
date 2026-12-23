@@ -35,6 +35,21 @@ Vedi anche se ogni colore spot esce come **lastra separata**, con il suo nome re
 - **Evidenziazione TAC**: colora di magenta le aree oltre il limite impostato (predefinito 300%).
 - Il rendering avviene in background, con l'avanzamento visibile e il pulsante *Annulla* (⌘.). I risultati restano in cache su disco, divisi per file, pagina e risoluzione. La cache si invalida quando il PDF cambia.
 
+## Installazione dal pacchetto
+
+Dalla pagina *Releases* del repository scarica `Slabs-Preview-<versione>-macOS.dmg`, oppure lo `.zip`. Poi:
+
+1. Apri il DMG e trascina **Slabs Preview** nella cartella Applicazioni.
+2. Installa Ghostscript, che serve per l'ispezione: `brew install ghostscript`.
+3. Apri l'app. È universale: gira sia su Apple silicon sia su Intel.
+
+L'app non è firmata con un certificato Apple Developer né notarizzata: ha solo una firma locale (ad hoc). Al primo avvio macOS la blocca. Per sbloccarla:
+
+- apri **Impostazioni di Sistema › Privacy e sicurezza** e, in fondo, premi **Apri comunque** accanto a «Slabs Preview»;
+- oppure, da Terminale, rimuovi la quarantena: `xattr -dr com.apple.quarantine "/Applications/Slabs Preview.app"`.
+
+Basta farlo una volta.
+
 ## Requisiti
 
 - macOS 26 o successivo.
@@ -61,6 +76,20 @@ open "build/DerivedData/Build/Products/Release/Slabs Preview.app"
 ```
 
 In alternativa apri `Lastre.xcodeproj` in Xcode e premi ⌘R.
+
+### Pacchetto per una release
+
+```sh
+./scripts/package.sh
+```
+
+Lo script genera il progetto e compila una Release universale (arm64 + x86_64). In `dist/`, che git ignora, produce:
+
+- `Slabs-Preview-<versione>-macOS.dmg`, con il collegamento ad Applicazioni;
+- `Slabs-Preview-<versione>-macOS.zip`;
+- `SHA256SUMS.txt`, con i checksum dei due file.
+
+La versione viene da `MARKETING_VERSION` in `project.yml`.
 
 ### Test
 
@@ -135,6 +164,7 @@ Packages/InspectionEngine/      Swift Package senza UI
   InspectionPipeline.swift      render → caricamento → analisi
 TestFiles/                      generatore e PDF di prova
 project.yml                     progetto XcodeGen
+scripts/package.sh              pacchetto DMG/ZIP per le release
 ```
 
 - **Motore separato**: `InspectionEngine` usa solo Foundation, CoreGraphics, ImageIO e CryptoKit, e dichiara anche la piattaforma iOS 26. Così potrà essere riusato in una futura versione per iPhone. Su iOS non si possono lanciare processi: lì Ghostscript andrà integrato come libreria, o il rendering andrà fatto altrove. La parte che lancia `gs` (`GhostscriptRunner` e `InspectionPipeline`) è compilata solo su macOS. Tutto il resto (lastre, composizione, densitometro, analisi, cache) è indipendente dalla piattaforma. La versione per iPhone non è implementata.

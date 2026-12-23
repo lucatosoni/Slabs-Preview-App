@@ -49,6 +49,8 @@ targets:
       properties:
         CFBundleDisplayName: Slabs Preview
         CFBundleName: Slabs Preview
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         CFBundleDevelopmentRegion: it
         LSApplicationCategoryType: public.app-category.graphics-design
         NSHumanReadableCopyright: "© 2026 — AGPL-3.0"
