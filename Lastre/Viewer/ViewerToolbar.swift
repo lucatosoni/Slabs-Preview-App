@@ -5,13 +5,19 @@ struct ViewerToolbar: ToolbarContent {
 
     var body: some ToolbarContent {
         ToolbarItem(placement: .navigation) {
-            Picker("Vista", selection: $model.layout) {
-                ForEach(PageLayout.allCases) { layout in
-                    Label(layout.title, systemImage: layout.systemImage).tag(layout)
+            Menu {
+                Picker("Vista", selection: $model.layout) {
+                    ForEach(PageLayout.allCases) { layout in
+                        Label(layout.title, systemImage: layout.systemImage).tag(layout)
+                    }
                 }
+                .pickerStyle(.inline)
+                .labelsHidden()
+            } label: {
+                Label(model.layout.title, systemImage: model.layout.systemImage)
+                    .labelStyle(.iconOnly)
             }
-            .pickerStyle(.menu)
-            .help("Modalità di vista")
+            .help("Modalità di vista: \(model.layout.title)")
         }
 
         ToolbarItemGroup(placement: .primaryAction) {
@@ -32,13 +38,19 @@ struct ViewerToolbar: ToolbarContent {
         ToolbarSpacer(.fixed, placement: .primaryAction)
 
         ToolbarItem(placement: .primaryAction) {
-            Picker("Strumento", selection: $model.tool) {
-                ForEach(AnnotationTool.allCases) { tool in
-                    Label(tool.title, systemImage: tool.systemImage).tag(tool)
+            Menu {
+                Picker("Strumento", selection: $model.tool) {
+                    ForEach(AnnotationTool.allCases) { tool in
+                        Label(tool.title, systemImage: tool.systemImage).tag(tool)
+                    }
                 }
+                .pickerStyle(.inline)
+                .labelsHidden()
+            } label: {
+                Label(model.tool.title, systemImage: model.tool.systemImage)
+                    .labelStyle(.iconOnly)
             }
-            .pickerStyle(.menu)
-            .help("Strumenti di annotazione")
+            .help("Strumento di annotazione: \(model.tool.title)")
             .disabled(model.isInspecting)
             .onChange(of: model.tool) { _, tool in
                 if tool == .highlight, model.pdfView?.currentSelection != nil {
