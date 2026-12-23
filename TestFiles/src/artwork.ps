@@ -1,0 +1,33 @@
+/artwork {
+  % background light yellow over whole page
+  0 0 0.25 0 setcmykcolor 0 0 400 300 rectfill
+  % cyan block
+  1 0 0 0 setcmykcolor 40 40 150 110 rectfill
+  % magenta block
+  0 1 0 0 setcmykcolor 210 40 150 110 rectfill
+  % rich black block
+  0.6 0.4 0.4 1 setcmykcolor 40 160 150 100 rectfill
+  % horizontal gradient in K
+  0 1 149 {
+    /i exch def
+    0 0 0 i 149 div setcmykcolor
+    210 i add 160 1 100 rectfill
+  } for
+  % text
+  0 0 0 1 setcmykcolor
+  /Helvetica-Bold findfont 18 scalefont setfont
+  50 270 moveto (Lastre test) show
+} bind def
+
+% Spot colour space "Fustella" (alternate: 100% magenta-ish red)
+/fustellaCS [/Separation (Fustella) /DeviceCMYK { dup 0 mul exch dup 1 mul exch dup 1 mul exch 0 mul }] def
+
+% Die line: rounded box + crease line, 3pt stroke, plus a filled spot patch
+/dieline {
+  fustellaCS setcolorspace 1 setcolor
+  3 setlinewidth
+  newpath 20 20 moveto 380 20 lineto 380 280 lineto 20 280 lineto closepath stroke
+  newpath 200 20 moveto 200 280 lineto stroke
+  % filled patch partially over cyan and magenta blocks
+  150 70 100 50 rectfill
+} bind def

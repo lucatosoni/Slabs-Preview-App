@@ -1,0 +1,15 @@
+# Xcode / SwiftPM
+build/
+DerivedData/
+.build/
+.swiftpm/
+*.xcuserstate
+xcuserdata/
+*.xcodeproj/project.xcworkspace/xcuserdata/
+# Generated project (XcodeGen: run `xcodegen generate`)
+Lastre.xcodeproj/
+# macOS
+.DS_Store
+# Real print files added locally
+TestFiles/reali/*
+!TestFiles/reali/.gitkeep
