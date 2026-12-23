@@ -121,6 +121,7 @@ Lastre/                         App SwiftUI (macOS)
   Annotations/                  firma e inserimento testo
   Inspection/                   modello, canvas a tasselli, pannello lastre
   Settings/                     impostazioni
+  AppIcon.icon                  icona Liquid Glass (Icon Composer: livelli SVG + icon.json)
 Packages/InspectionEngine/      Swift Package senza UI
   Ghostscript.swift             ricerca di gs, argomenti tiffsep, processo annullabile (solo macOS)
   GhostscriptOutputParser.swift %%SeparationColor e nomi file delle lastre
@@ -176,7 +177,6 @@ LASTRE_BENCH_DIR=<cartella output tiffsep> swift test -c release --package-path 
 - **Memoria**: circa 1,33 byte per pixel per lastra. Una pagina di 70×49 cm a 600 dpi occupa circa 260 MB per lastra. La cache in memoria tiene le ultime 4 pagine; quella su disco si svuota dalle Impostazioni.
 - I PDF protetti da password non sono supportati.
 - La firma si disegna con clic e trascinamento sul trackpad o sul mouse. Non c'è il tracciamento con il dito senza clic come in Anteprima.
-- L'app non ha ancora un'icona.
 
 ## Licenza
 
